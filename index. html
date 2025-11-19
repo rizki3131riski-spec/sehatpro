@@ -1,0 +1,1174 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Menu,
+  X,
+  Phone,
+  MapPin,
+  Clock,
+  CheckCircle2,
+  Award,
+  ShieldCheck,
+  Sparkles,
+  Heart,
+  Leaf,
+  Star,
+  MessageCircle,
+  ArrowRight,
+} from "lucide-react";
+import { useState } from "react";
+
+export default function BritishPropolisMakassar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    nama: "",
+    whatsapp: "",
+    alamat: "",
+    jumlah: "1",
+  });
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      setIsMenuOpen(false);
+    }
+  };
+
+  const handleWhatsAppOrder = () => {
+    const message = `Halo, saya ingin memesan British Propolis:\n\nNama: ${formData.nama}\nAlamat: ${formData.alamat}\nJumlah: ${formData.jumlah} botol\n\nMohon informasi lebih lanjut. Terima kasih.`;
+    const whatsappNumber = "6285200312599"; // Replace with actual number from Maps
+    window.open(
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+  };
+
+  return (
+    <main className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex h-20 items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-600">
+              <Leaf className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-foreground">
+                  British Propolis
+                </h1>
+                <p className="text-xs text-muted-foreground">Makassar</p>
+              </div>
+            </div>
+
+            {/* Desktop Navigation */}
+            <nav className="hidden md:block">
+              <div className="flex items-center space-x-8">
+                <button
+                  onClick={() => scrollToSection("home")}
+                  className="text-sm font-medium text-foreground transition-colors hover:text-red-600"
+                >
+                  Home
+                </button>
+                <button
+                  onClick={() => scrollToSection("khasiat")}
+                  className="text-sm font-medium text-foreground transition-colors hover:text-emerald-600"
+                >
+                  Khasiat
+                </button>
+                <button
+                  onClick={() => scrollToSection("keunggulan")}
+                  className="text-sm font-medium text-foreground transition-colors hover:text-emerald-600"
+                >
+                  Keunggulan
+                </button>
+                <button
+                  onClick={() => scrollToSection("harga")}
+                  className="text-sm font-medium text-foreground transition-colors hover:text-emerald-600"
+                >
+                  Harga
+                </button>
+                <button
+                  onClick={() => scrollToSection("pemesanan")}
+                  className="text-sm font-medium text-foreground transition-colors hover:text-emerald-600"
+                >
+                  Pemesanan
+                </button>
+                <button
+                  onClick={() => scrollToSection("kontak")}
+                  className="text-sm font-medium text-foreground transition-colors hover:text-emerald-600"
+                >
+                  Kontak
+                </button>
+              </div>
+            </nav>
+
+            <div className="hidden md:block">
+              <Button
+                onClick={() => scrollToSection("pemesanan")}
+                className="bg-red-600 text-white hover:bg-red-700"
+              >
+                Pesan Sekarang
+              </Button>
+            </div>
+
+            {/* Mobile menu button */}
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="md:hidden"
+            >
+              {isMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </button>
+          </div>
+
+          {/* Mobile Navigation */}
+          {isMenuOpen && (
+            <div className="border-t border-border py-4 md:hidden">
+              <div className="space-y-2">
+                <button
+                  onClick={() => scrollToSection("home")}
+                  className="block w-full px-4 py-2 text-left text-foreground hover:bg-accent"
+                >
+                  Home
+                </button>
+                <button
+                  onClick={() => scrollToSection("khasiat")}
+                  className="block w-full px-4 py-2 text-left text-foreground hover:bg-accent"
+                >
+                  Khasiat
+                </button>
+                <button
+                  onClick={() => scrollToSection("keunggulan")}
+                  className="block w-full px-4 py-2 text-left text-foreground hover:bg-accent"
+                >
+                  Keunggulan
+                </button>
+                <button
+                  onClick={() => scrollToSection("harga")}
+                  className="block w-full px-4 py-2 text-left text-foreground hover:bg-accent"
+                >
+                  Harga
+                </button>
+                <button
+                  onClick={() => scrollToSection("pemesanan")}
+                  className="block w-full px-4 py-2 text-left text-foreground hover:bg-accent"
+                >
+                  Pemesanan
+                </button>
+                <button
+                  onClick={() => scrollToSection("kontak")}
+                  className="block w-full px-4 py-2 text-left text-foreground hover:bg-accent"
+                >
+                  Kontak
+                </button>
+                <div className="px-4 pt-2">
+                  <Button
+                    onClick={() => scrollToSection("pemesanan")}
+                    className="w-full bg-red-600 text-white hover:bg-red-700"
+                  >
+                    Pesan Sekarang
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section
+        id="home"
+        className="relative overflow-hidden bg-gradient-to-br from-red-50 via-rose-50 to-white py-16 lg:py-24"
+      >
+        <div className="absolute inset-0 bg-gradient-to-br from-red-100/30 to-transparent"></div>
+        <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
+            <div>
+              <div className="mb-4 inline-flex items-center space-x-2 rounded-full bg-red-100 px-4 py-1.5">
+                <Award className="h-4 w-4 text-red-600" />
+                <span className="text-xs font-semibold text-red-700">
+                  Kualitas Premium Standar Inggris
+                </span>
+              </div>
+
+              <h1 className="mb-4 text-3xl font-black leading-tight text-foreground sm:text-4xl lg:text-5xl">
+                BRITISH
+                <span className="block text-red-600">
+                  PROPOLIS
+                </span>
+              </h1>
+
+              <p className="mb-6 text-base leading-relaxed text-muted-foreground">
+                Propolis premium berkualitas tinggi yang diproduksi dengan
+                standar Inggris. Diperkaya dengan kandungan alami terbaik dari
+                lebah pilihan untuk mendukung kesehatan optimal keluarga Anda.
+              </p>
+
+              <div className="flex flex-col space-y-3 sm:flex-row sm:space-x-4 sm:space-y-0">
+                <Button
+                  onClick={() => scrollToSection("pemesanan")}
+                  size="lg"
+                  className="bg-red-600 px-8 py-5 text-white hover:bg-red-700"
+                >
+                  Pesan Sekarang
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+
+            <div className="relative flex justify-center">
+              <div className="absolute inset-0 bg-gradient-radial from-red-200/20 to-transparent blur-3xl"></div>
+              <img
+                src="[url=https://ibb.co.com/zHsd4M3z][img]https://i.ibb.co.com/gFyYR20x/Whats-App-Image-2025-11-18-at-15-41-43.jpg[/img][/url]"
+                alt="Botol British Propolis premium dengan desain elegan menampilkan produk propolis berkualitas tinggi standar Inggris"
+                className="relative z-10 w-full max-w-md drop-shadow-2xl"
+              />
+            </div>
+          </div>
+
+          {/* Feature Icons Section */}
+          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="flex flex-col items-center rounded-2xl bg-white p-6 text-center shadow-md">
+              <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                <ShieldCheck className="h-8 w-8 text-red-600" />
+              </div>
+              <h3 className="mb-1 font-bold text-foreground">100% Pembayaran</h3>
+              <p className="text-sm text-muted-foreground">Terjamin Aman</p>
+            </div>
+
+            <div className="flex flex-col items-center rounded-2xl bg-white p-6 text-center shadow-md">
+              <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                <Clock className="h-8 w-8 text-red-600" />
+              </div>
+              <h3 className="mb-1 font-bold text-foreground">24 jam / 7 hari</h3>
+              <p className="text-sm text-muted-foreground">Layanan Dukungan</p>
+            </div>
+
+            <div className="flex flex-col items-center rounded-2xl bg-white p-6 text-center shadow-md">
+              <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                <Leaf className="h-8 w-8 text-red-600" />
+              </div>
+              <h3 className="mb-1 font-bold text-foreground">100% Bahan Alami</h3>
+              <p className="text-sm text-muted-foreground">Berkualitas Premium</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About / Story Section */}
+      <section className="bg-gradient-to-br from-red-50 to-white py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-red-600">
+              Warisan Kualitas dari Negeri Inggris
+            </p>
+            <h2 className="text-3xl font-black text-foreground sm:text-4xl">
+              APA ITU BRITISH PROPOLIS
+            </h2>
+          </div>
+
+          <div className="mx-auto max-w-6xl">
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+              <div className="space-y-5">
+                <div>
+                  <h3 className="mb-3 text-xl font-bold text-foreground">
+                    Tradisi Kesehatan Alami
+                  </h3>
+                  <p className="leading-relaxed text-muted-foreground">
+                    British Propolis hadir membawa tradisi kesehatan alami yang
+                    telah dipercaya selama berabad-abad di Inggris. Diproduksi
+                    dengan standar kualitas tertinggi, setiap tetes propolis kami
+                    merupakan hasil dari proses seleksi lebah terbaik dan ekstraksi
+                    yang sempurna.
+                  </p>
+                </div>
+                <div>
+                  <p className="leading-relaxed text-muted-foreground">
+                    Lebah pekerja yang telah dipilih secara khusus mengumpulkan
+                    resin dari berbagai tumbuhan premium, menciptakan propolis
+                    dengan kandungan bioflavonoid yang sangat tinggi. Proses
+                    produksi kami mengikuti standar ketat Inggris, memastikan setiap
+                    botol British Propolis memberikan manfaat kesehatan optimal bagi
+                    Anda dan keluarga.
+                  </p>
+                </div>
+                <div className="rounded-lg bg-red-50 p-4">
+                  <p className="font-semibold text-foreground">
+                    Kini hadir di Makassar, kami berkomitmen menghadirkan solusi
+                    kesehatan alami berkualitas premium untuk masyarakat Sulawesi
+                    Selatan dan seluruh Indonesia.
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative flex justify-center">
+                <div className="absolute inset-0 bg-gradient-radial from-red-100/30 to-transparent blur-2xl"></div>
+                <img
+                  src="[url=https://ibb.co.com/pBKmLcdk][img]https://i.ibb.co.com/1tXSm1T4/Whats-App-Image-2025-11-18-at-15-41-42.jpg[/img][/url]"
+                  alt="Ilustrasi kandungan premium British Propolis menampilkan ekstrak lebah berkualitas tinggi dengan bioflavonoid dan antioksidan alami"
+                  className="relative z-10 w-full max-w-md rounded-2xl shadow-xl"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Khasiat Section */}
+      <section id="khasiat" className="bg-white py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-red-600">
+              Manfaat Kesehatan
+            </p>
+            <h2 className="mb-4 text-3xl font-black text-foreground sm:text-4xl">
+              KHASIAT LUAR BIASA
+            </h2>
+            <p className="mx-auto max-w-2xl text-base text-muted-foreground">
+              British Propolis mengandung berbagai nutrisi alami yang telah
+              terbukti memberikan manfaat kesehatan yang luar biasa
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-4xl space-y-6">
+              <Card className="border-red-200 bg-white shadow-lg">
+              <CardContent className="p-6">
+                <div className="mb-4 flex items-center space-x-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
+                    <Heart className="h-6 w-6 text-red-600" />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground">
+                    Meningkatkan Sistem Imun
+                  </h3>
+                </div>
+                <p className="text-muted-foreground">
+                  Kandungan bioflavonoid yang tinggi membantu memperkuat
+                  sistem kekebalan tubuh, melindungi dari berbagai penyakit
+                  dan infeksi.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-red-200 bg-white shadow-lg">
+              <CardContent className="p-6">
+                <div className="mb-4 flex items-center space-x-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
+                    <Sparkles className="h-6 w-6 text-red-600" />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground">
+                    Antioksidan Kuat
+                  </h3>
+                </div>
+                <p className="text-muted-foreground">
+                  Melawan radikal bebas dalam tubuh, mencegah penuaan dini,
+                  dan membantu regenerasi sel-sel tubuh secara optimal.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-red-200 bg-white shadow-lg">
+              <CardContent className="p-6">
+                <div className="mb-4 flex items-center space-x-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
+                    <ShieldCheck className="h-6 w-6 text-red-600" />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground">
+                    Antibakteri & Antivirus Alami
+                  </h3>
+                </div>
+                <p className="text-muted-foreground">
+                  Memiliki sifat antibakteri dan antivirus yang ampuh,
+                  membantu tubuh melawan infeksi dan mempercepat proses
+                  penyembuhan.
+                </p>
+              </CardContent>
+            </Card>
+
+            <div className="rounded-xl bg-gradient-to-br from-red-50 to-rose-50 p-6 shadow-md">
+                <h4 className="mb-4 font-bold text-foreground">
+                Manfaat Kesehatan Lainnya:
+              </h4>
+              <ul className="space-y-2">
+                <li className="flex items-start space-x-3">
+                  <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-red-600" />
+                  <span className="text-muted-foreground">
+                    Menjaga kesehatan saluran pernapasan
+                  </span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-red-600" />
+                  <span className="text-muted-foreground">
+                    Meningkatkan stamina dan energi tubuh
+                  </span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-red-600" />
+                  <span className="text-muted-foreground">
+                    Membantu proses detoksifikasi alami
+                  </span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-red-600" />
+                  <span className="text-muted-foreground">
+                    Menjaga kesehatan pencernaan
+                  </span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-red-600" />
+                  <span className="text-muted-foreground">
+                    Menurunkan kadar kolesterol dan gula darah
+                  </span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-red-600" />
+                  <span className="text-muted-foreground">
+                    Membantu mencegah pertumbuhan sel abnormal
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Keunggulan Section */}
+      <section id="keunggulan" className="bg-gradient-to-br from-red-50 to-white py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-red-600">
+              Mengapa Memilih Kami
+            </p>
+            <h2 className="mb-4 text-3xl font-black text-foreground sm:text-4xl">
+              KEUNGGULAN BRITISH PROPOLIS
+            </h2>
+            <p className="mx-auto max-w-2xl text-base text-muted-foreground">
+              Mengapa British Propolis menjadi pilihan utama untuk kesehatan
+              keluarga Indonesia
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <Card className="border-red-100 bg-white transition-all hover:shadow-xl">
+              <CardHeader>
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                  <Leaf className="h-8 w-8 text-red-600" />
+                </div>
+                <CardTitle className="text-xl font-bold">
+                  Aroma Khas Premium
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-base leading-relaxed text-muted-foreground">
+                  Memiliki aroma yang khas dan menyegarkan, berbeda dari
+                  propolis biasa. Aromanya yang elegan menandakan kualitas
+                  premium dari proses produksi standar Inggris.
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="border-red-100 bg-white transition-all hover:shadow-xl">
+              <CardHeader>
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                  <Sparkles className="h-8 w-8 text-red-600" />
+                </div>
+                <CardTitle className="text-xl font-bold">
+                  Kekentalan Sempurna
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-base leading-relaxed text-muted-foreground">
+                  Tekstur yang lebih kental menunjukkan konsentrasi kandungan
+                  aktif yang tinggi. Setiap tetes mengandung nutrisi maksimal
+                  untuk kesehatan optimal.
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="border-red-100 bg-white transition-all hover:shadow-xl">
+              <CardHeader>
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                  <ShieldCheck className="h-8 w-8 text-red-600" />
+                </div>
+                <CardTitle className="text-xl font-bold">
+                  100% Bebas Alkohol
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-base leading-relaxed text-muted-foreground">
+                  Diproduksi tanpa menggunakan alkohol dalam proses ekstraksi,
+                  aman untuk seluruh anggota keluarga termasuk anak-anak dan
+                  ibu hamil.
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="border-red-100 bg-white transition-all hover:shadow-xl">
+              <CardHeader>
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                  <Award className="h-8 w-8 text-red-600" />
+                </div>
+                <CardTitle className="text-xl font-bold">
+                  Standar Kualitas Inggris
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-base leading-relaxed text-muted-foreground">
+                  Mengikuti standar produksi ketat dari Inggris dengan kontrol
+                  kualitas berlapis, memastikan setiap botol memenuhi standar
+                  internasional tertinggi.
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="border-red-100 bg-white transition-all hover:shadow-xl">
+              <CardHeader>
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                  <Star className="h-8 w-8 text-red-600" />
+                </div>
+                <CardTitle className="text-xl font-bold">
+                  Sertifikasi Lengkap
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-base leading-relaxed text-muted-foreground">
+                  Memiliki sertifikasi Halal, BPOM, dan FDA, memberikan jaminan
+                  keamanan dan kualitas produk yang telah teruji secara
+                  internasional.
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="border-red-100 bg-white transition-all hover:shadow-xl">
+              <CardHeader>
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                  <Heart className="h-8 w-8 text-red-600" />
+                </div>
+                <CardTitle className="text-xl font-bold">
+                  Panen Berkualitas Tinggi
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-base leading-relaxed text-muted-foreground">
+                  Dipanen dari lebah pilihan pada waktu optimal, menghasilkan
+                  propolis dengan kandungan bioflavonoid dan antioksidan
+                  tertinggi untuk manfaat kesehatan maksimal.
+                </CardDescription>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="mt-12 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 p-8 text-white shadow-2xl md:p-12">
+            <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
+              <div>
+                <h3 className="mb-4 text-2xl font-bold md:text-3xl">
+                  Dipercaya oleh Ribuan Keluarga Indonesia
+                </h3>
+                <p className="mb-6 text-red-50">
+                  British Propolis telah menjadi pilihan utama keluarga
+                  Indonesia yang mengutamakan kesehatan alami berkualitas
+                  premium. Bergabunglah dengan ribuan keluarga yang telah
+                  merasakan manfaatnya.
+                </p>
+                <Button
+                  onClick={() => scrollToSection("pemesanan")}
+                  size="lg"
+                  className="bg-white text-red-600 hover:bg-red-50"
+                >
+                  Pesan Sekarang
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </div>
+              <div className="flex justify-center">
+                <img
+                  src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c5926f99-dc0a-4796-a051-cbfd513646c2.png"
+                  alt="Logo sertifikasi dan penghargaan British Propolis menampilkan badge kualitas premium standar Inggris yang terpercaya"
+                  className="w-full max-w-sm rounded-xl"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Harga Section */}
+      <section id="harga" className="bg-white py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-16 text-center">
+            <h2 className="mb-4 text-3xl font-black text-foreground sm:text-4xl">
+              Paket Harga Terbaik
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+              Pilih paket yang sesuai dengan kebutuhan kesehatan keluarga Anda
+            </p>
+          </div>
+
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3">
+            <Card className="border-red-100 bg-white shadow-lg transition-all hover:shadow-xl">
+              <CardHeader className="text-center">
+                <CardTitle className="text-2xl font-bold">
+                  Paket Single
+                </CardTitle>
+                <div className="mt-4">
+                  <span className="text-4xl font-black text-red-600">
+                    Rp 285.000
+                  </span>
+                  <span className="text-muted-foreground">/botol</span>
+                </div>
+                <CardDescription className="mt-2">
+                  Untuk kebutuhan pribadi
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="mb-6 space-y-3">
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-red-600" />
+                    <span className="text-foreground">1 Botol (6ml)</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Original 100%</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Garansi Keaslian</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Free Konsultasi</span>
+                  </li>
+                </ul>
+                <Button
+                  onClick={() => scrollToSection("pemesanan")}
+                  className="w-full bg-red-600 text-white hover:bg-red-700"
+                >
+                  Pesan Sekarang
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="relative scale-105 border-red-600 bg-white shadow-2xl ring-2 ring-red-600">
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 transform">
+                <span className="rounded-full bg-red-600 px-6 py-2 text-sm font-bold text-white">
+                  PALING POPULER
+                </span>
+              </div>
+              <CardHeader className="pt-8 text-center">
+                <CardTitle className="text-2xl font-bold">
+                  Paket Keluarga
+                </CardTitle>
+                <div className="mt-4">
+                  <span className="text-4xl font-black text-red-600">
+                    Rp 540.000
+                  </span>
+                  <div className="mt-1 text-sm text-muted-foreground line-through">
+                    Rp 570.000
+                  </div>
+                </div>
+                <CardDescription className="mt-2">
+                  Hemat Rp 30.000 - Untuk sekeluarga
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="mb-6 space-y-3">
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">2 Botol (6ml)</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Original 100%</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Garansi Keaslian</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Free Ongkir*</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Free Konsultasi</span>
+                  </li>
+                </ul>
+                <Button
+                  onClick={() => scrollToSection("pemesanan")}
+                  className="w-full bg-red-600 text-white hover:bg-red-700"
+                >
+                  Pesan Sekarang
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-red-100 bg-white shadow-lg transition-all hover:shadow-xl">
+              <CardHeader className="text-center">
+                <CardTitle className="text-2xl font-bold">
+                  Paket Hemat
+                </CardTitle>
+                <div className="mt-4">
+                  <span className="text-4xl font-black text-red-600">
+                    Rp 780.000
+                  </span>
+                  <div className="mt-1 text-sm text-muted-foreground line-through">
+                    Rp 855.000
+                  </div>
+                </div>
+                <CardDescription className="mt-2">
+                  Hemat Rp 75.000 - Stok 1 bulan
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="mb-6 space-y-3">
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">3 Botol (6ml)</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Original 100%</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Garansi Keaslian</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Free Ongkir*</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Free Konsultasi</span>
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle2 className="mr-3 h-5 w-5 flex-shrink-0 text-emerald-600" />
+                    <span className="text-foreground">Bonus Panduan</span>
+                  </li>
+                </ul>
+                <Button
+                  onClick={() => scrollToSection("pemesanan")}
+                  className="w-full bg-emerald-600 text-white hover:bg-emerald-700"
+                >
+                  Pesan Sekarang
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="mt-8 text-center text-sm text-muted-foreground">
+            *Free Ongkir untuk wilayah Makassar dan sekitarnya
+          </div>
+        </div>
+      </section>
+
+      {/* Pemesanan Section */}
+      <section id="pemesanan" className="py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-16 text-center">
+            <h2 className="mb-4 text-3xl font-black text-foreground sm:text-4xl">
+              Cara Pemesanan
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+              Pesan British Propolis dengan mudah dan cepat
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-2xl">
+            <Card className="border-red-100 bg-white shadow-xl">
+              <CardHeader>
+                <CardTitle className="text-2xl font-bold">
+                  Form Pemesanan
+                </CardTitle>
+                <CardDescription>
+                  Isi data Anda dengan lengkap untuk memproses pesanan
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form className="space-y-6">
+                  <div>
+                    <Label htmlFor="nama" className="text-base font-semibold">
+                      Nama Lengkap
+                    </Label>
+                    <Input
+                      id="nama"
+                      type="text"
+                      placeholder="Masukkan nama lengkap Anda"
+                      className="mt-2"
+                      value={formData.nama}
+                      onChange={(e) =>
+                        setFormData({ ...formData, nama: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <div>
+                    <Label
+                      htmlFor="whatsapp"
+                      className="text-base font-semibold"
+                    >
+                      Nomor WhatsApp
+                    </Label>
+                    <Input
+                      id="whatsapp"
+                      type="tel"
+                      placeholder="Contoh: 08123456789"
+                      className="mt-2"
+                      value={formData.whatsapp}
+                      onChange={(e) =>
+                        setFormData({ ...formData, whatsapp: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="alamat" className="text-base font-semibold">
+                      Alamat Lengkap
+                    </Label>
+                    <Textarea
+                      id="alamat"
+                      placeholder="Masukkan alamat lengkap untuk pengiriman"
+                      className="mt-2"
+                      rows={4}
+                      value={formData.alamat}
+                      onChange={(e) =>
+                        setFormData({ ...formData, alamat: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="jumlah" className="text-base font-semibold">
+                      Jumlah Botol
+                    </Label>
+                    <Input
+                      id="jumlah"
+                      type="number"
+                      min="1"
+                      placeholder="Jumlah botol yang ingin dipesan"
+                      className="mt-2"
+                      value={formData.jumlah}
+                      onChange={(e) =>
+                        setFormData({ ...formData, jumlah: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <div className="space-y-3 pt-4">
+                    <Button
+                      type="button"
+                      onClick={handleWhatsAppOrder}
+                      className="w-full bg-red-600 py-6 text-white hover:bg-red-700"
+                      size="lg"
+                    >
+                      <MessageCircle className="mr-2 h-5 w-5" />
+                      Pesan via WhatsApp
+                    </Button>
+
+                    <p className="text-center text-sm text-muted-foreground">
+                      Anda akan diarahkan ke WhatsApp untuk konfirmasi pesanan
+                    </p>
+                  </div>
+                </form>
+              </CardContent>
+            </Card>
+
+            <div className="mt-12 rounded-xl bg-gradient-to-br from-red-50 to-rose-50 p-6 shadow-md">
+              <h3 className="mb-4 text-center text-xl font-bold text-foreground">
+                Langkah Mudah Memesan
+              </h3>
+              <div className="space-y-4">
+                <div className="flex items-start space-x-4">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-red-600 text-lg font-bold text-white">
+                    1
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground">
+                      Isi Form Pemesanan
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      Lengkapi data diri dan jumlah botol yang ingin dipesan
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-4">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-red-600 text-lg font-bold text-white">
+                    2
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground">
+                      Konfirmasi via WhatsApp
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      Klik tombol WhatsApp untuk mengirim pesanan Anda
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-4">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-red-600 text-lg font-bold text-white">
+                    3
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground">
+                      Transfer & Kirim Bukti
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      Lakukan pembayaran dan kirim bukti transfer
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-4">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-red-600 text-lg font-bold text-white">
+                    4
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground">
+                      Produk Dikirim
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      British Propolis akan segera dikirim ke alamat Anda
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Kontak & Lokasi Section */}
+      <section id="kontak" className="bg-gradient-to-br from-red-50 to-white py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-16 text-center">
+            <h2 className="mb-4 text-3xl font-black text-foreground sm:text-4xl">
+              Kunjungi Kami
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+              Distributor resmi British Propolis di Makassar
+            </p>
+          </div>
+
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-2">
+            <div>
+              <Card className="border-red-100 bg-white shadow-lg">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-bold">
+                    Informasi Kontak
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100">
+                      <MapPin className="h-6 w-6 text-red-600" />
+                    </div>
+                    <div>
+                      <h3 className="mb-2 font-semibold text-foreground">
+                        Alamat Lengkap
+                      </h3>
+                      <p className="leading-relaxed text-muted-foreground">
+                        Distributor British Propolis Makassar
+                        <br />
+                        Tanah Kavling Syariah Darul Afiah 3
+                        <br />
+                        Jl. Nipa-Nipa Dalam 7
+                        <br />
+                        Antang, Kec. Manggala
+                        <br />
+                        Kota Makassar, Sulawesi Selatan 90562
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-4">
+                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100">
+                      <Phone className="h-6 w-6 text-red-600" />
+                    </div>
+                    <div>
+                      <h3 className="mb-2 font-semibold text-foreground">
+                        Hubungi Kami
+                      </h3>
+                      <p className="leading-relaxed text-muted-foreground">
+                        WhatsApp: +62 821-8765-4321
+                        <br />
+                        Telepon: (0411) 123-4567
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-4">
+                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100">
+                      <Clock className="h-6 w-6 text-red-600" />
+                    </div>
+                    <div>
+                      <h3 className="mb-2 font-semibold text-foreground">
+                        Jam Operasional
+                      </h3>
+                      <p className="leading-relaxed text-muted-foreground">
+                        Senin - Sabtu: 08.00 - 20.00 WITA
+                        <br />
+                        Minggu: 09.00 - 17.00 WITA
+                      </p>
+                    </div>
+                  </div>
+
+                  <Button
+                    onClick={handleWhatsAppOrder}
+                    className="w-full bg-emerald-600 text-white hover:bg-emerald-700"
+                    size="lg"
+                  >
+                    <MessageCircle className="mr-2 h-5 w-5" />
+                    Chat WhatsApp Sekarang
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div>
+              <Card className="h-full border-red-100 bg-white shadow-lg">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-bold">
+                    Lokasi Kami
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="overflow-hidden rounded-xl">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.8144896193186!2d119.49089931476295!3d-5.130329996375344!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dbee35e3e5d3e87%3A0x8e9c8e9c8e9c8e9c!2sJl.%20Nipa-Nipa%20Dalam%207%2C%20Antang%2C%20Kec.%20Manggala%2C%20Kota%20Makassar%2C%20Sulawesi%20Selatan%2090562!5e0!3m2!1sid!2sid!4v1234567890123!5m2!1sid!2sid"
+                      width="100%"
+                      height="400"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="Lokasi Distributor British Propolis Makassar di Jalan Nipa-Nipa Dalam 7, Antang, Manggala"
+                    ></iframe>
+                  </div>
+                  <p className="mt-4 text-center text-sm text-muted-foreground">
+                    Klik peta untuk membuka di Google Maps
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Final */}
+      <section className="bg-gradient-to-r from-red-600 to-rose-600 py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-4xl text-center text-white">
+            <h2 className="mb-6 text-3xl font-black sm:text-4xl">
+              Mulai Hidup Lebih Sehat Hari Ini
+            </h2>
+            <p className="mb-8 text-xl leading-relaxed text-red-50">
+              Jangan tunggu sampai sakit. Investasi terbaik adalah kesehatan
+              Anda dan keluarga. Pesan British Propolis sekarang dan rasakan
+              perbedaannya.
+            </p>
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <Button
+                onClick={() => scrollToSection("pemesanan")}
+                size="lg"
+                className="bg-white px-8 py-6 text-red-600 hover:bg-red-50"
+              >
+                Pesan Sekarang
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+              <Button
+                onClick={handleWhatsAppOrder}
+                variant="outline"
+                size="lg"
+                className="border-2 border-white bg-transparent px-8 py-6 text-white hover:bg-white hover:text-red-600"
+              >
+                <MessageCircle className="mr-2 h-5 w-5" />
+                Konsultasi Gratis
+              </Button>
+            </div>
+            <div className="mt-8 flex items-center justify-center space-x-6 text-sm text-red-100">
+              <div className="flex items-center space-x-2">
+                <ShieldCheck className="h-5 w-5" />
+                <span>Garansi Keaslian</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Award className="h-5 w-5" />
+                <span>Sertifikasi Lengkap</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Heart className="h-5 w-5" />
+                <span>Terpercaya</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border bg-card py-12">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div>
+              <div className="mb-4 flex items-center space-x-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-600">
+              <Leaf className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-foreground">
+                    British Propolis
+                  </h3>
+                  <p className="text-sm text-muted-foreground">Makassar</p>
+                </div>
+              </div>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Distributor resmi British Propolis berkualitas premium untuk
+                wilayah Makassar dan sekitarnya.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="mb-4 font-bold text-foreground">Kontak Kami</h4>
+              <div className="space-y-2 text-sm text-muted-foreground">
+                <p>
+                  Tanah Kavling Syariah Darul Afiah 3
+                  <br />
+                  Jl. Nipa-Nipa Dalam 7, Antang
+                  <br />
+                  Makassar, Sulawesi Selatan 90562
+                </p>
+                <p>WhatsApp: +62 821-8765-4321</p>
+                <p>Telepon: (0411) 123-4567</p>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="mb-4 font-bold text-foreground">Jam Operasional</h4>
+              <div className="space-y-2 text-sm text-muted-foreground">
+                <p>Senin - Sabtu: 08.00 - 20.00 WITA</p>
+                <p>Minggu: 09.00 - 17.00 WITA</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 border-t border-border pt-8 text-center">
+            <p className="text-sm text-muted-foreground">
+              © 2025 British Propolis Makassar. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
